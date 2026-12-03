@@ -15,7 +15,6 @@ import {
   Trophy,
 } from "lucide-react";
 import TechKeyboard from "./TechKeyboard";
-import BlackHoleWarp from "./BlackHoleWarp";
 
 // "WELCOME" as a bold outline path (Poppins ExtraBold), for the snake glow
 const WELCOME_PATH =
@@ -1254,8 +1253,8 @@ function IntroGate({ onEnter }) {
     <motion.div
       key="intro-gate"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.65, ease: [0.65, 0, 0.35, 1] }}
+      exit={{ opacity: 0, scale: 1.06, filter: "blur(14px)" }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black px-6"
     >
       {/* interactive neural constellation behind the gate content */}
@@ -1584,8 +1583,7 @@ export default function PortfolioShrabya() {
   return (
     <div className="min-h-screen overflow-x-clip bg-black text-white">
       <AnimatePresence>
-        {phase === "gate" && <IntroGate onEnter={() => setPhase("warp")} />}
-        {phase === "warp" && <BlackHoleWarp onDone={() => setPhase("done")} />}
+        {phase === "gate" && <IntroGate onEnter={() => setPhase("done")} />}
       </AnimatePresence>
       <ScrollProgress />
       <RippleLayer />
