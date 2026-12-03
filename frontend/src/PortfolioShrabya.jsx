@@ -1253,14 +1253,23 @@ function IntroGate({ onEnter }) {
     <motion.div
       key="intro-gate"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.06, filter: "blur(14px)" }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      exit={{ y: "-100%" }}
+      transition={{ duration: 1.05, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black px-6"
     >
       {/* interactive neural constellation behind the gate content */}
       <div className="absolute inset-0 -z-10">
         <NeuralBackground />
       </div>
+      {/* soft violet edge that trails the curtain as it lifts */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full h-28 bg-gradient-to-b from-violet-500/25 via-indigo-500/10 to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-violet-300/80 to-transparent" />
+
+      <motion.div
+        exit={{ opacity: 0, y: -36, scale: 0.97, filter: "blur(6px)" }}
+        transition={{ duration: 0.45, ease: [0.4, 0, 1, 1] }}
+        className="flex flex-col items-center"
+      >
 
       <motion.p
         initial={{ opacity: 0, y: 14 }}
@@ -1321,7 +1330,7 @@ function IntroGate({ onEnter }) {
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </span>
       </motion.button>
-
+      </motion.div>
     </motion.div>
   );
 }
