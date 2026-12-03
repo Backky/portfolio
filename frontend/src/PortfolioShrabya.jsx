@@ -1448,7 +1448,7 @@ export default function PortfolioShrabya() {
       {
         title: "BSc (Hons) Computer Science & Artificial Intelligence",
         org: "University of Wolverhampton (Partner Program)",
-        time: "Awaiting Graduation",
+        time: "Graduated",
         desc:
           "Focused on software engineering, AI fundamentals, and building real-world applications with modern web stacks.",
         highlights: ["Software Engineering", "AI", "Databases", "Cloud"],
